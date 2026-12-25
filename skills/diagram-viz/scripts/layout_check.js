@@ -1,7 +1,7 @@
-// Loaded by render.sh into a copy of the diagram page. Writes layout faults, or "OK",
-// into <pre id="layout-report"> for render.sh to read from the dumped DOM.
+// The first line reports success or a fault. Warnings follow either result.
 (() => {
   const faults = [];
+  const warnings = [];
   const frame = document.querySelector(".frame");
   const canvas = document.querySelector(".dg");
   const h1 = document.querySelector(".frame h1");
@@ -51,6 +51,14 @@
   if (!frame || !canvas || !h1) {
     faults.push("page is not built from template.html (.frame, h1 or .dg missing)");
   } else {
+    const title = h1.innerText.trim().replace(/\s+/g, " ");
+    const startsWithCount = /^(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+/i;
+    const parts = title.split(/\s*[,.:;–—]\s*|\s+(?:[-&+]|and)\s+/i).filter(Boolean);
+    if (!title || title === "TITLE") {
+      faults.push("Write a descriptive title naming the subject and what it does.");
+    } else if (parts.length > 1 && parts.every(part => startsWithCount.test(part))) {
+      warnings.push("Warning: check that the paired counts in the title explain the comparison.");
+    }
     const f = frame.getBoundingClientRect();
     const content = { left: f.left + 72, right: f.right - 72, top: f.top + 56, bottom: f.bottom - 84 };
     if (!inside(h1.getBoundingClientRect(), content) || !inside(canvas.getBoundingClientRect(), content)) {
@@ -110,6 +118,7 @@
 
   const report = document.createElement("pre");
   report.id = "layout-report";
-  report.textContent = faults.length ? [...new Set(faults)].join("\n") : "OK";
+  const result = faults.length ? [...new Set(faults)].join("\n") : "OK";
+  report.textContent = [result, ...warnings].join("\n");
   document.body.appendChild(report);
 })();

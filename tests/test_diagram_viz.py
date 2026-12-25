@@ -47,6 +47,25 @@ class RenderTests(unittest.TestCase):
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertIn("(2560x1440)", result.stdout)
                     self.assertIn("Layout check: OK", result.stdout)
+                    self.assertNotIn("Warning:", result.stdout)
+
+    def test_title_checks(self) -> None:
+        template = (SKILL / "template.html").read_text()
+        cases = (
+            ("", 1, "Write a descriptive title"),
+            ("TITLE", 1, "Write a descriptive title"),
+            ("Two queues, two machines", 0, "Warning:"),
+            ("Two queues and two machines", 0, "Warning:"),
+            ("2024 sales — 2025 forecast", 0, "Warning:"),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "title.html"
+            for title, status, message in cases:
+                with self.subTest(title=title):
+                    source.write_text(template.replace("<h1>TITLE</h1>", f"<h1>{title}</h1>"))
+                    result = run(str(RENDER), str(source), f"{tmp}/title.png")
+                    self.assertEqual(result.returncode, status, result.stdout + result.stderr)
+                    self.assertIn(message, result.stderr if status else result.stdout)
 
     def test_layout_faults_are_reported(self) -> None:
         page = (SKILL / "examples" / "harness.html").read_text()

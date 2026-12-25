@@ -33,5 +33,5 @@ echo "$out ($size)"
 report="$(headless --dump-dom "file://$work/probe.html" \
   | sed -n '/<pre id="layout-report">/,/<\/pre>/p' | sed -e 's/<[^>]*>//g' -e 's/&amp;/\&/g' -e 's/&quot;/"/g')"
 [ -n "$report" ] || { echo "Layout check produced no report" >&2; exit 1; }
-[ "$report" = "OK" ] || { printf 'Layout faults:\n%s\n' "$report" >&2; exit 1; }
-echo "Layout check: OK"
+[ "${report%%$'\n'*}" = "OK" ] || { printf 'Layout faults:\n%s\n' "$report" >&2; exit 1; }
+printf 'Layout check: %s\n' "$report"
