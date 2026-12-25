@@ -1,0 +1,3 @@
+interface:
+  display_name: "Spec Writing"
+  short_description: "Write specs and move them to the PR"
