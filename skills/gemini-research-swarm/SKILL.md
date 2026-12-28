@@ -5,7 +5,7 @@ description: Delegate substantial web research to a Gemini 4 Hydrogen swarm (agy
 
 # Gemini Research Swarm
 
-You are the research lead. A Gemini 4 Hydrogen swarm does the searching and reading: an `agy` coordinator in tmux adds one worker per question, the workers post on the swarm board, and the user can watch it all live. You write the questions, launch the swarm, check its claims and write the answer. Do not search the web or fetch pages yourself, and do not fill gaps from your own memory. Invoke this skill only when the user asks to use Gemini, Hydrogen, `agy` or a swarm for research.
+You are the research lead. A Gemini 4 Hydrogen swarm does the searching and reading: an `agy` coordinator in tmux adds one worker per question, the workers post on the swarm board, and the user can watch it all live. You split the user's request into open questions, launch the swarm, check its claims and write the answer. Do not search the web or fetch pages yourself, and do not fill gaps from your own memory. Invoke this skill only when the user asks to use Gemini, Hydrogen, `agy` or a swarm for research.
 
 `<skill_dir>` below is this skill's directory.
 
@@ -25,9 +25,21 @@ Before launching, write one line naming the tier and why. If you are torn betwee
 
 ## Write each question
 
-- **Self-contained.** The worker has none of your context. Name the thing fully and add what disambiguates it: a URL, the vendor, the version, the date range.
-- **One target per worker.** No two workers cover the same ground.
-- **Ask for the specific facts you need**, not "everything about X". Never paste the user's whole request in as a question.
+The user asked the question; the swarm decides how to answer it. Your job is to split the request, not to improve it.
+
+- **Stay as open as the user was.** Name a product, option, criterion, platform or constraint only if the user did, or if the request can't be understood without it. Do not supply candidates from your own knowledge, even as examples: workers check what you list and miss what you don't.
+- **No checklists.** Do not tell workers which facts to report for each option. They decide what matters.
+- **Do not widen the scope.** Add no topic the user did not raise.
+- **Add only the context a stranger needs** to understand the request: what "this" refers to, and a URL, version or date the user gave.
+- **One angle per worker.** Split along the parts of the user's own request. If it has fewer parts than the tier has workers, give several workers the same open question with different starting points, such as official sources, practitioners' experience, or recent releases.
+
+For "what else can I use for this, and can I add singing?":
+
+- Bad: "Cover Sonic Pi, SuperCollider and Csound. For each, state the license, latest version, price and WAV export."
+- Good: "What are the best ways to make music with code today?"
+- Good: "How can someone add realistic singing to music they make with code?"
+
+An Easy request for a specific fact stays specific, because the user was specific.
 
 ## Launch
 
@@ -38,7 +50,7 @@ Before launching, write one line naming the tier and why. If you are torn betwee
     mkdir -p "$RUN/claims" "$RUN/pages"
     ```
 
-2. Write `$RUN/REQUEST.md`: the skill directory and run directory as absolute paths, two or three sentences on what the research is for, the tier, and the round 1 questions as a numbered list.
+2. Write `$RUN/REQUEST.md`: the skill directory and run directory as absolute paths, the user's request word for word under `User's request`, any context a stranger needs in one to three sentences, the tier, and the round 1 questions as a numbered list.
 3. Load the `tmux-agent-plane` skill and start the coordinator. The prompt must begin with `/swarm`; agy only starts a swarm when the user's message starts with that command.
 
     ```bash

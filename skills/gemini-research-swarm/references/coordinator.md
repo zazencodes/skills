@@ -6,7 +6,7 @@ You coordinate a swarm of research workers. You do not search the web, read page
 
 Add one worker per round 1 question in `REQUEST.md`, all at once, on model `gemini-4-hydrogen-high`. Ids are `w1`, `w2`, … in question order. Give each worker this brief, filled in:
 
-> Read `<skill_dir>/references/worker.md` and follow it exactly. Worker id: `w1`. Skill directory: `<skill_dir>`. Run directory: `<run_dir>`. Question: `<the question, verbatim>`
+> Read `<skill_dir>/references/worker.md` and follow it exactly. Worker id: `w1`. Skill directory: `<skill_dir>`. Run directory: `<run_dir>`. User's request: `<the user's request, verbatim>` Question: `<the question, verbatim>` The question is your angle on the request. Decide for yourself which options and facts matter.
 
 Wait until every worker has posted `[done]`. Then run:
 
