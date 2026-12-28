@@ -1,6 +1,8 @@
 ---
 name: job-interview-prep
 description: Help a candidate assess a job opening, apply, prepare for interviews, and debrief. Use for job searches, applications, recruiter screens, interview prep, or mock practice.
+metadata:
+  source: "https://x.com/alohaproxy/status/2127379113925292036"
 ---
 
 # Job interview prep
@@ -13,12 +15,16 @@ If the user is still exploring, help them name the work they want to do, a const
 
 For similar openings, reuse a résumé organized around that kind of work. Use the field’s familiar terms where they accurately describe the user’s experience. Check whether a letter is required. An optional letter earns its time when the user has a specific reason for applying that the résumé misses. For a role they especially want, help draft a short recruiter nudge naming the opening, one genuine point of interest, and one relevant contribution.
 
+For a sample recruiter nudge and guidance on cover letters and résumé versions, read [references/applying.md](references/applying.md).
+
 ## Preparing for a round
 
 - Pull the most important duties from the posting. For each, find a real example the user could discuss and one follow-up they should be ready for. A small bank of about five **Problem–Action–Result** stories can cover wins, mistakes, disagreements, and teamwork. Rehearse the most relevant one first. Distinguish the user’s contribution from the team’s. Use a number only if they can support it. Where impact is unknown, distinguish what they observed, what they changed, and how they would measure the outcome.
 - For a roughly 30-second introduction, start with the kind of work the user does. Choose a project they owned and ask what they changed and why it mattered. Pick one telling detail they remember firsthand. Rehearse from those cues and finish with what draws them to this role. For “Why here?”, connect one specific feature of the opportunity to a choice they have made in their own work.
 - Match the preparation to the interviewer. With a recruiter, find out what the manager most needs and what comes next. With the manager, rehearse decisions, trade-offs, and what changed. With an executive, connect the work to a business priority. For a technical or teaching exercise, practice a small version of the actual task.
 - Build a question from a specific detail in the posting, product, or company announcement. If a team just launched a self-serve product, for example, the user might ask, “Where are new users getting stuck, and which part would this hire own?” The answer helps them judge fit. If they recognize the problem, invite them to share how they handled it and ask whether the same constraint applies here.
+
+For building Problem–Action–Result stories, questions for each type of interviewer, an introduction outline, and “Why this job?”, read [references/preparing.md](references/preparing.md).
 
 ## Practicing and debriefing
 
@@ -28,13 +34,4 @@ If nerves are crowding out practice, leave time for a familiar reset before the 
 
 Afterward, ask which answer went well, which one they’d like to try again, and what they learned about whether they want the job. Use one detail from their notes to shape a question for the next round. If the search is wearing on them, help them choose a manageable next step and leave room for rest. Keep the debrief in the conversation unless the user asks to save it.
 
-## Source
-
-Parts of this skill draw on u/Turbulent_Repair’s account of applying for remote marketing roles, posted on r/jobsearchhacks and [shared on X by @alohaproxy](https://x.com/alohaproxy/status/2127379113925292036). Treat its application counts, response rates, and résumé-tool scores as one person’s experience. Open the images when the user wants the original examples or wording.
-
-| Image | What to look up |
-|---|---|
-| [1 · The search](https://pbs.twimg.com/media/HYXyCZIaoAAa4nu.jpg?name=orig) | Search context and the author’s cover-letter decision |
-| [2 · Preparation](https://pbs.twimg.com/media/HYXyCZnaoAAzhOw.png?name=orig) | Recruiter nudge, résumé variants, mock practice, five stories, and interviewer types |
-| [3 · The conversation](https://pbs.twimg.com/media/HYXyCYxaoAA1ih1.png?name=orig) | Targeted questions, short introduction, ownership, and reasons for wanting the role |
-| [4 · Reflection](https://pbs.twimg.com/media/HYXyCYxbcAAfHWJ.png?name=orig) | Interview notes, pre-call routine, closing, and reflection |
+For nerves, asking questions, note-taking, finishing answers, closing, debriefing, and pacing a long search, read [references/interviewing.md](references/interviewing.md).
