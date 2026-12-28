@@ -24,6 +24,7 @@ Agent skills that I use every day.
 | [`humanizer-tryhard`](skills/humanizer-tryhard/SKILL.md) | Revises prose in repeated editorial passes using seven focused guides with examples. |
 | [`init-agents-md`](skills/init-agents-md/SKILL.md) | Writes a repo-specific `AGENTS.md` and links `CLAUDE.md` to it. |
 | [`japanese-only`](skills/japanese-only/SKILL.md) | Keeps replies in Japanese until explicitly disabled. |
+| [`job-interview-prep`](skills/job-interview-prep/SKILL.md) | Helps you assess a job opening, prepare for interviews, practice and debrief. |
 | [`random-number-generator`](skills/random-number-generator/SKILL.md) | Generates random numbers, picks, shuffles, samples, and secure tokens. |
 | [`spec-writing`](skills/spec-writing/SKILL.md) | Keeps specs in the repo during a build, then moves them to the pull request. |
 | [`tavily-text`](skills/tavily-text/SKILL.md) | Sets headlines and key phrases in alternating pixel and serif italic letters. |
