@@ -61,7 +61,7 @@ class JapaneseOnlyTests(unittest.TestCase):
         self.assertLessEqual(len(metadata["short_description"]), 64)
         self.assertIn("$japanese-only", metadata["default_prompt"])
 
-    def test_distribution_and_minor_changeset(self) -> None:
+    def test_distribution_and_minor_release_note(self) -> None:
         plugin = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text())
         self.assertEqual(plugin["skills"].count("./skills/japanese-only"), 1)
         for entry in plugin["skills"]:
@@ -69,9 +69,15 @@ class JapaneseOnlyTests(unittest.TestCase):
         readme = (ROOT / "README.md").read_text()
         self.assertIn("[`japanese-only`](skills/japanese-only/SKILL.md)", readme)
         self.assertIn("add zazencodes/skills --skill japanese-only", readme)
-        changeset = (ROOT / ".changeset" / "japanese-only.md").read_text()
-        self.assertTrue(changeset.startswith('---\n"zazencodes-skills": minor\n---\n'))
-        self.assertRegex(changeset, r"(?m)^japanese-only: .+")
+        changeset = ROOT / ".changeset" / "japanese-only.md"
+        if changeset.exists():
+            note = changeset.read_text()
+            self.assertTrue(note.startswith('---\n"zazencodes-skills": minor\n---\n'))
+            self.assertRegex(note, r"(?m)^japanese-only: .+")
+        else:
+            changelog = (ROOT / "CHANGELOG.md").read_text()
+            minor_sections = re.findall(r"(?ms)^### Minor Changes\n(.*?)(?=^#|\Z)", changelog)
+            self.assertRegex("\n".join(minor_sections), r"(?m)^- .*japanese-only: .+")
 
 
 if __name__ == "__main__":
